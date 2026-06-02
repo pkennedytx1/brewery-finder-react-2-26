@@ -1,11 +1,11 @@
 import './App.css'
-import BreweryWrapper from './BreweryWrapper'
+import { BrewerySearchWrapper } from './BrewerySearchWrapper'
 
 function App() {
   return (
     <>
       <section id="center">
-        <BreweryWrapper />
+        <BrewerySearchWrapper />
       </section>
     </>
   )
