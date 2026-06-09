@@ -1,3 +1,97 @@
+.search-form {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(200px, 1fr));
+  gap: 16px;
+  width: 100%;
+  max-width: 520px;
+  text-align: left;
+
+  @media (max-width: 600px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.search-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+
+  label {
+    font-size: 14px;
+    color: var(--text-h);
+  }
+
+  input,
+  select {
+    font: inherit;
+    padding: 8px 10px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    background: var(--bg);
+    color: var(--text-h);
+  }
+}
+
+.search-actions {
+  grid-column: 1 / -1;
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+
+  button {
+    font: inherit;
+    padding: 8px 16px;
+    border-radius: 6px;
+    border: 2px solid transparent;
+    cursor: pointer;
+    background: var(--accent-bg);
+    color: var(--text-h);
+
+    &[type='submit'] {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    &:hover {
+      border-color: var(--accent-border);
+    }
+  }
+}
+
+.search-prompt,
+.search-error {
+  margin: 0;
+}
+
+.search-error {
+  color: #c0392b;
+}
+
+.brewery-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+  max-width: 520px;
+  text-align: left;
+}
+
+.brewery-card {
+  padding: 16px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+
+  h2 {
+    font-size: 20px;
+    margin: 0 0 4px;
+  }
+
+  p {
+    margin: 0;
+    font-size: 14px;
+  }
+}
+
 .counter {
   font-size: 16px;
   padding: 5px 10px;
