@@ -1,5 +1,7 @@
 import { useState, useEffect } from 'react'
+import { getAPIBreweries } from '../../services/apiService'
 import BreweryWrapper from './BreweryWrapper'
+import FavoritesList from '../Favorites/FavoritesList'
 
 const EMPTY_FILTERS = {
     city: '',
@@ -40,13 +42,7 @@ export const BrewerySearchWrapper = () => {
             if (activeFilters.type) params.set('by_type', activeFilters.type)
 
             try {
-                const res = await fetch(
-                    `https://api.openbrewerydb.org/v1/breweries?${params}`
-                )
-                if (!res.ok) {
-                    throw new Error(`Request failed (${res.status})`)
-                }
-                const data = await res.json()
+                const data = await getAPIBreweries(params)
                 setBreweryData(data)
             } catch (err) {
                 setError(err.message || 'Something went wrong')
@@ -166,11 +162,16 @@ export const BrewerySearchWrapper = () => {
             )}
 
             {hasSearched && !error && (
-                <BreweryWrapper
-                    isLoading={isLoading}
-                    breweryData={breweryData}
-                />
+                <section className="search-results-section">
+                    <h2 className="search-results-heading">Search Results</h2>
+                    <BreweryWrapper
+                        isLoading={isLoading}
+                        breweryData={breweryData}
+                    />
+                </section>
             )}
+
+            <FavoritesList />
         </>
     )
 }

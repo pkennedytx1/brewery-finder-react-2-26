@@ -63,6 +63,95 @@
   margin: 0;
 }
 
+.search-results-section {
+  width: 100%;
+  max-width: 520px;
+  text-align: left;
+}
+
+.search-results-heading {
+  font-size: 20px;
+  margin: 0 0 12px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--border);
+}
+
+.favorites-panel {
+  width: 100%;
+  max-width: 520px;
+  margin-top: 8px;
+  text-align: left;
+  border: 1px solid var(--accent-border);
+  border-radius: 10px;
+  background: var(--accent-bg);
+  overflow: hidden;
+}
+
+.favorites-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: 14px 16px;
+  font: inherit;
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--text-h);
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  text-align: left;
+
+  &:hover {
+    background: rgba(170, 59, 255, 0.08);
+  }
+}
+
+.favorites-toggle-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.favorites-toggle-icon {
+  color: var(--accent);
+  font-size: 18px;
+}
+
+.favorites-count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 22px;
+  height: 22px;
+  padding: 0 6px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #fff;
+  background: var(--accent);
+  border-radius: 999px;
+}
+
+.favorites-chevron {
+  font-size: 14px;
+  color: var(--text);
+}
+
+.favorites-panel-body {
+  padding: 0 16px 16px;
+  border-top: 1px solid var(--accent-border);
+}
+
+.favorites-empty {
+  margin: 12px 0 0;
+  font-size: 14px;
+  color: var(--text);
+}
+
+.favorites-list {
+  margin-top: 12px;
+}
+
 .search-error {
   color: #c0392b;
 }
@@ -81,14 +170,128 @@
   border: 1px solid var(--border);
   border-radius: 8px;
 
+  .brewery-card-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 4px;
+  }
+
   h2 {
     font-size: 20px;
-    margin: 0 0 4px;
+    margin: 0;
+  }
+
+  .brewery-card-link {
+    color: inherit;
+    text-decoration: none;
+
+    &:hover {
+      color: var(--accent);
+      text-decoration: underline;
+    }
   }
 
   p {
     margin: 0;
     font-size: 14px;
+  }
+}
+
+.brewery-details {
+  width: 100%;
+  max-width: 520px;
+  text-align: left;
+}
+
+.brewery-details-back {
+  display: inline-block;
+  margin-bottom: 16px;
+  font-size: 14px;
+  color: var(--accent);
+  text-decoration: none;
+
+  &:hover {
+    text-decoration: underline;
+  }
+}
+
+.brewery-details-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 20px;
+
+  h1 {
+    font-size: 24px;
+    margin: 0;
+  }
+}
+
+.brewery-details-list {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 8px 16px;
+  margin: 0;
+  padding: 16px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+
+  dt {
+    font-weight: 600;
+    color: var(--text-h);
+  }
+
+  dd {
+    margin: 0;
+  }
+
+  a {
+    color: var(--accent);
+    word-break: break-all;
+  }
+}
+
+.brewery-details-status {
+  margin: 0;
+}
+
+.brewery-details-map {
+  margin-top: 16px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  overflow: hidden;
+
+  iframe {
+    display: block;
+    width: 100%;
+    height: 280px;
+    border: 0;
+  }
+}
+
+.favorite-btn {
+  flex-shrink: 0;
+  font: inherit;
+  font-size: 20px;
+  line-height: 1;
+  padding: 4px;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  background: transparent;
+  color: var(--border);
+  transition: color 0.2s, transform 0.15s;
+
+  &:hover {
+    color: var(--accent);
+    transform: scale(1.1);
+  }
+
+  &.favorited {
+    color: var(--accent);
   }
 }
 
