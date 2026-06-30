@@ -76,80 +76,53 @@
   border-bottom: 1px solid var(--border);
 }
 
-.favorites-panel {
-  width: 100%;
-  max-width: 520px;
-  margin-top: 8px;
-  text-align: left;
-  border: 1px solid var(--accent-border);
-  border-radius: 10px;
-  background: var(--accent-bg);
-  overflow: hidden;
-}
-
-.favorites-toggle {
+.navbar {
   display: flex;
   align-items: center;
   justify-content: space-between;
   width: 100%;
-  padding: 14px 16px;
-  font: inherit;
-  font-size: 16px;
-  font-weight: 500;
+  padding: 14px 24px;
+  border-bottom: 1px solid var(--border);
+  background: var(--accent-bg);
+  box-sizing: border-box;
+}
+
+.navbar-brand {
+  font-size: 20px;
+  font-weight: 600;
   color: var(--text-h);
-  background: transparent;
-  border: none;
-  cursor: pointer;
-  text-align: left;
+  text-decoration: none;
 
   &:hover {
-    background: rgba(170, 59, 255, 0.08);
+    color: var(--accent);
   }
 }
 
-.favorites-toggle-label {
-  display: flex;
-  align-items: center;
-  gap: 8px;
+.navbar-link {
+  font-size: 16px;
+  color: var(--text-h);
+  text-decoration: none;
+
+  &:hover {
+    color: var(--accent);
+  }
 }
 
-.favorites-toggle-icon {
-  color: var(--accent);
-  font-size: 18px;
-}
+.favorites-page {
+  width: 100%;
+  max-width: 520px;
+  text-align: left;
 
-.favorites-count {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-width: 22px;
-  height: 22px;
-  padding: 0 6px;
-  font-size: 13px;
-  font-weight: 600;
-  color: #fff;
-  background: var(--accent);
-  border-radius: 999px;
-}
-
-.favorites-chevron {
-  font-size: 14px;
-  color: var(--text);
-}
-
-.favorites-panel-body {
-  padding: 0 16px 16px;
-  border-top: 1px solid var(--accent-border);
+  h1 {
+    font-size: 24px;
+    margin: 0 0 16px;
+  }
 }
 
 .favorites-empty {
-  margin: 12px 0 0;
+  margin: 0;
   font-size: 14px;
   color: var(--text);
-}
-
-.favorites-list {
-  margin-top: 12px;
 }
 
 .search-error {
@@ -360,11 +333,19 @@
   place-content: center;
   place-items: center;
   flex-grow: 1;
+  width: 100%;
+  padding: 32px 20px 24px;
 
   @media (max-width: 1024px) {
-    padding: 32px 20px 24px;
     gap: 18px;
   }
+}
+
+.app {
+  display: flex;
+  flex-direction: column;
+  min-height: 100svh;
+  width: 100%;
 }
 
 #next-steps {

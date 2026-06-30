@@ -45,6 +45,7 @@ export default function BreweryDetails() {
     }
 
     const favorited = isFavorite(brewery.id)
+
     const address = [
         brewery.street,
         brewery.city,
@@ -60,6 +61,7 @@ export default function BreweryDetails() {
         (brewery.latitude && brewery.longitude
             ? `${brewery.latitude},${brewery.longitude}`
             : null)
+
     const mapSrc = mapQuery
         ? `https://maps.google.com/maps?q=${encodeURIComponent(mapQuery)}&output=embed`
         : null

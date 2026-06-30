@@ -1,7 +1,6 @@
 import { useState, useEffect } from 'react'
 import { getAPIBreweries } from '../../services/apiService'
 import BreweryWrapper from './BreweryWrapper'
-import FavoritesList from '../Favorites/FavoritesList'
 
 const EMPTY_FILTERS = {
     city: '',
@@ -170,8 +169,6 @@ export const BrewerySearchWrapper = () => {
                     />
                 </section>
             )}
-
-            <FavoritesList />
         </>
     )
 }
