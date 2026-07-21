@@ -98,6 +98,12 @@
   }
 }
 
+.navbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
 .navbar-link {
   font-size: 16px;
   color: var(--text-h);
@@ -105,6 +111,88 @@
 
   &:hover {
     color: var(--accent);
+  }
+}
+
+.navbar-login-btn {
+  font-size: 16px;
+  padding: 6px 14px;
+  border-radius: 6px;
+  border: 2px solid var(--accent-border);
+  background: var(--accent);
+  color: #fff;
+  text-decoration: none;
+  transition: border-color 0.2s;
+
+  &:hover {
+    border-color: var(--accent);
+  }
+}
+
+.navbar-user {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.navbar-user-name {
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--text-h);
+}
+
+.navbar-logout-btn {
+  font: inherit;
+  font-size: 14px;
+  padding: 4px 10px;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--text);
+  cursor: pointer;
+
+  &:hover {
+    color: var(--text-h);
+    border-color: var(--accent-border);
+  }
+}
+
+.auth-page {
+  width: 100%;
+  max-width: 420px;
+  text-align: left;
+
+  h1 {
+    font-size: 32px;
+    margin: 0 0 8px;
+  }
+}
+
+.auth-subtitle {
+  margin: 0 0 24px;
+  font-size: 14px;
+  color: var(--text);
+}
+
+.auth-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  width: 100%;
+}
+
+.auth-footer {
+  margin-top: 20px;
+  font-size: 14px;
+  color: var(--text);
+}
+
+.auth-link {
+  color: var(--accent);
+  text-decoration: none;
+
+  &:hover {
+    text-decoration: underline;
   }
 }
 

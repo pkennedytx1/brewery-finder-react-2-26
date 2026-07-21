@@ -1,8 +1,9 @@
-const BASE_URL = "https://api.openbrewerydb.org/v1"
+const BREWERY_BASE_URL = "https://api.openbrewerydb.org/v1"
+// TODO: point at your backend once brewery data is moved server-side
 
 export const getAPIBreweries = async (params) => {
     const res = await fetch(
-        `${BASE_URL}/breweries?${params}`
+        `${BREWERY_BASE_URL}/breweries?${params}`
     )
     if (!res.ok) {
         throw new Error(`Request failed (${res.status})`)
@@ -12,7 +13,7 @@ export const getAPIBreweries = async (params) => {
 
 export const getAPIBrewery = async (obdbId) => {
     const res = await fetch(
-        `${BASE_URL}/breweries/${obdbId}`
+        `${BREWERY_BASE_URL}/breweries/${obdbId}`
     )
     if (!res.ok) {
         throw new Error(`Request failed (${res.status})`)
