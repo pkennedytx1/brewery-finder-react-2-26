@@ -1,4 +1,3 @@
-// TODO: point at your backend once auth is moved server-side
 const AUTH_BASE_URL = "http://localhost:9001/api"
 
 const TOKEN_KEY = "authToken"
@@ -50,13 +49,11 @@ export const loginAPI = async ({ email, password }) => {
 }
 
 export const signupAPI = async ({ name, email, password }) => {
-    console.log('before')
     const res = await fetch(`${AUTH_BASE_URL}/auth/signup`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ name, email, password }),
     })
-    console.log('after')
 
     if (!res.ok) {
         const data = await res.json().catch(() => ({}))

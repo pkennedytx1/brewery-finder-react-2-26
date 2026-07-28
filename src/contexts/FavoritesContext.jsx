@@ -1,38 +1,112 @@
-import { createContext, useContext, useState } from 'react'
+import { createContext, useCallback, useContext, useEffect, useState } from 'react'
+import { useAuth } from './AuthContext'
+import { getToken } from '../services/apiAuthService'
+import {
+    addAPIFavorite,
+    getAPIBrewery,
+    getAPIFavorites,
+    removeAPIFavorite,
+} from '../services/apiService'
 
 const FavoritesContext = createContext(null)
 
 export function FavoritesProvider({ children }) {
+    const { isLoggedIn } = useAuth()
     const [favorites, setFavorites] = useState([])
+    const [isLoading, setIsLoading] = useState(false)
+    const [error, setError] = useState('')
 
-    const addFavorite = (brewery) => {
-        setFavorites((prev) => {
-            if (prev.some((f) => f.id === brewery.id)) return prev
-            return [...prev, brewery]
-        })
-    }
+    const loadFavorites = useCallback(async () => {
+        if (!getToken()) {
+            setFavorites([])
+            return
+        }
 
-    const removeFavorite = (breweryId) => {
-        setFavorites((prev) => prev.filter((f) => f.id !== breweryId))
-    }
+        setIsLoading(true)
+        setError('')
+        try {
+            const docs = await getAPIFavorites()
+            const hydrated = await Promise.all(
+                docs.map(async (doc) => {
+                    try {
+                        const brewery = await getAPIBrewery(doc.breweryId)
+                        return {
+                            ...brewery,
+                            favoriteDocId: doc._id,
+                        }
+                    } catch {
+                        // Brewery may no longer exist upstream — keep a stub so user can still unfavorite
+                        return {
+                            id: doc.breweryId,
+                            name: `Brewery ${doc.breweryId}`,
+                            favoriteDocId: doc._id,
+                        }
+                    }
+                })
+            )
+            setFavorites(hydrated)
+        } catch (err) {
+            setError(err.message || 'Failed to load favorites')
+            setFavorites([])
+        } finally {
+            setIsLoading(false)
+        }
+    }, [])
+
+    useEffect(() => {
+        if (!isLoggedIn) {
+            setFavorites([])
+            setError('')
+            return
+        }
+        loadFavorites()
+    }, [isLoggedIn, loadFavorites])
 
     const isFavorite = (breweryId) =>
         favorites.some((f) => f.id === breweryId)
 
-    const toggleFavorite = (brewery) => {
+    const addFavorite = async (brewery) => {
+        if (!getToken()) {
+            throw new Error('Please log in to save favorites')
+        }
+        if (isFavorite(brewery.id)) return
+
+        const doc = await addAPIFavorite(brewery.id)
+        setFavorites((prev) => [
+            ...prev,
+            { ...brewery, favoriteDocId: doc._id },
+        ])
+    }
+
+    const removeFavorite = async (breweryId) => {
+        if (!getToken()) {
+            throw new Error('Please log in to manage favorites')
+        }
+
+        const existing = favorites.find((f) => f.id === breweryId)
+        if (!existing?.favoriteDocId) return
+
+        await removeAPIFavorite(existing.favoriteDocId)
+        setFavorites((prev) => prev.filter((f) => f.id !== breweryId))
+    }
+
+    const toggleFavorite = async (brewery) => {
         if (isFavorite(brewery.id)) {
-            removeFavorite(brewery.id)
+            await removeFavorite(brewery.id)
         } else {
-            addFavorite(brewery)
+            await addFavorite(brewery)
         }
     }
 
     const value = {
         favorites,
+        isLoading,
+        error,
         addFavorite,
         removeFavorite,
         toggleFavorite,
         isFavorite,
+        reloadFavorites: loadFavorites,
     }
 
     return (
