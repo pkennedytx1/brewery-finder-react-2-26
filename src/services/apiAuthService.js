@@ -1,4 +1,4 @@
-const AUTH_BASE_URL = "http://localhost:9001/api"
+const AUTH_BASE_URL = "http://localhost:9002/api"
 
 const TOKEN_KEY = "authToken"
 const USER_KEY = "authUser"

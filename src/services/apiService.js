@@ -1,6 +1,6 @@
 import { getToken } from './apiAuthService'
 
-const API_BASE_URL = 'http://localhost:9001/api'
+const API_BASE_URL = 'http://localhost:9002/api'
 
 const authHeaders = () => {
     const token = getToken()
