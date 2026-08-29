@@ -118,6 +118,71 @@ git push origin 1.0.1
 
 Re-tag whenever the frontend changes. If the ALB DNS never changes, you only set `VITE_API_BASE_URL` once.
 
+## Architecture — how the pieces fit together
+
+Full-stack view of Module 24 deploy. See the **backend README** for ECS/Atlas detail; this section focuses on how **frontend + backend + AWS** connect.
+
+#### Runtime (user visits the app)
+
+```mermaid
+flowchart LR
+  User["Browser"]
+
+  subgraph Frontend["Frontend — this repo"]
+    S3["S3 bucket\nstatic website\nReact build in dist/"]
+  end
+
+  subgraph Backend["Backend — brewery-finder-backend"]
+    ALB["Application Load Balancer\nHTTP :80"]
+    ECS["ECS Fargate\nExpress API :9001"]
+  end
+
+  subgraph Data["MongoDB Atlas"]
+    Atlas["Database"]
+  end
+
+  User -->|"loads UI"| S3
+  User -->|"API calls\nbaked-in VITE_API_BASE_URL"| ALB
+  ALB --> ECS
+  ECS --> Atlas
+```
+
+**This repo’s role:** CI runs `npm run build` with `VITE_API_BASE_URL`, then `aws s3 sync dist/` uploads static files to S3. The API URL is **embedded in the JS at build time** — it is not configured at runtime on S3.
+
+#### Deploy flow (both repos)
+
+```mermaid
+sequenceDiagram
+  participant Dev as Developer
+  participant GHB as GitHub Backend CI
+  participant GHF as GitHub Frontend CI
+  participant ECR as ECR
+  participant ECS as ECS + ALB
+  participant S3 as S3
+
+  Dev->>GHB: git push tag 1.0.0
+  GHB->>ECR: docker push
+  GHB->>ECS: force new deployment
+  Note over Dev,ECS: Copy ALB DNS → VITE_API_BASE_URL secret
+
+  Dev->>GHF: git push tag 1.0.0
+  GHF->>GHF: vite build with VITE_API_BASE_URL
+  GHF->>S3: sync dist/
+```
+
+#### Security considerations (frontend angle)
+
+| Topic | Detail |
+|-------|--------|
+| **Public S3 website** | Bucket policy allows public **read** of objects — required for static hosting without CloudFront |
+| **HTTP** | S3 website and ALB use `http://` in this module — no encryption in transit |
+| **API URL in bundle** | `VITE_API_BASE_URL` is visible in downloaded JS — normal; security is on the API (auth, CORS, HTTPS in prod) |
+| **CORS** | Browser enforces origin; backend must set `FRONTEND_ORIGIN` to your S3 website URL exactly |
+| **GitHub Secrets** | IAM keys + bucket name + API URL stored encrypted; rotate keys after the module |
+| **No secrets in frontend repo** | DB URI and JWT never go in this repo — only the public API base URL |
+
+**Common gotcha:** If `VITE_API_BASE_URL` was missing during `npm run build`, the app calls `localhost:9002` and searches hang or fail in production.
+
 ## Full stack deploy order
 
 1. **Backend** — push tag → get ALB DNS from AWS console
