@@ -1,4 +1,6 @@
-const AUTH_BASE_URL = "http://localhost:9002/api"
+import { API_BASE_URL } from "../config/api.js";
+
+const AUTH_BASE_URL = API_BASE_URL;
 
 const TOKEN_KEY = "authToken"
 const USER_KEY = "authUser"
