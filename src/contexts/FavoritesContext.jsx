@@ -54,12 +54,10 @@ export function FavoritesProvider({ children }) {
     }, [])
 
     useEffect(() => {
-        if (!isLoggedIn) {
-            setFavorites([])
-            setError('')
-            return
-        }
-        loadFavorites()
+        if (!isLoggedIn) return
+        queueMicrotask(() => {
+            void loadFavorites()
+        })
     }, [isLoggedIn, loadFavorites])
 
     const isFavorite = (breweryId) =>
@@ -99,9 +97,9 @@ export function FavoritesProvider({ children }) {
     }
 
     const value = {
-        favorites,
-        isLoading,
-        error,
+        favorites: isLoggedIn ? favorites : [],
+        isLoading: isLoggedIn ? isLoading : false,
+        error: isLoggedIn ? error : '',
         addFavorite,
         removeFavorite,
         toggleFavorite,
